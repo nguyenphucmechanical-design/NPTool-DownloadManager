@@ -48,9 +48,9 @@
 
 <br/>
 
-<img src="assets/shot-night.webp" alt="Giao diện Ban đêm NPTool_DownloadManager" width="960" />
+<img src="assets/demo-showcase.gif" alt="NPTool_DownloadManager — Giới thiệu trực quan 5 màn hình thực tế" width="920" />
 
-<sub><em>Chủ đề Ban Đêm (Night) — Theo dõi tốc độ thực, biểu đồ băng thông và từng luồng tải Work-Stealing trực tiếp.</em></sub>
+<sub><em>Xem nhanh 5 màn hình thực tế — Tăng tốc đa luồng (Night), chủ đề sáng (Dawn), quét Video 4K/8K &amp; Cloud, BitTorrent và Bộ cài 2-trong-1.</em></sub>
 
 </div>
 
@@ -158,16 +158,31 @@ NPTool_DownloadManager.exe --cli <url> [tệp_đầu_ra] [số_luồng=32]
 
 ---
 
-## Kiểm Tra Chữ Ký Số & Toàn Vẹn Tệp
+## Kiểm Tra Chữ Ký Số, Windows SmartScreen & VirusTotal
 
-Toàn bộ 7 tệp nhị phân phát hành (`NPTool_DownloadManager_Setup.exe`, `NPTool_DownloadManager.exe`, `NPToolCore64.dll`, `NPToolCore32.dll`, `NPToolEngine.dll`, `NPToolBrowser.dll`, `NPToolUI.dll`) đều được ký số **Authenticode SHA-256** kèm dấu thời gian **DigiCert RFC3161**.
+Toàn bộ 7 tệp nhị phân phát hành (`NPTool_DownloadManager_Setup.exe`, `NPTool_DownloadManager.exe`, `NPToolCore64.dll`, `NPToolCore32.dll`, `NPToolEngine.dll`, `NPToolBrowser.dll`, `NPToolUI.dll`) được ký bằng **chứng chỉ nhà phát hành Authenticode SHA-256** (`CN=NguyenPhucTool`, mã vân tay SHA-1 `89C85DFE8D716BA5BF146B72FC1FF0B9B99BC8F5`) kèm dấu thời gian tin cậy **DigiCert SHA256 RSA4096 Timestamp Responder (`RFC3161`)**.
 
-Đối chiếu mã băm với tệp `SHA256SUMS.txt` đính kèm trong bản Release bằng PowerShell:
+### Lưu ý về cảnh báo Windows SmartScreen
+Do **NPTool_DownloadManager** là phần mềm miễn phí độc lập dùng chứng chỉ nhà phát hành tự ký (chưa mua chứng chỉ EV/OV thương mại), Windows Defender SmartScreen có thể hiện bảng *"Windows protected your PC"* trong lần chạy đầu tiên, và lệnh `Get-AuthenticodeSignature` trên máy mới sẽ báo `UnknownError` ở gốc tin cậy trong khi vẫn giữ nguyên mã vân tay `Thumbprint` và dấu thời gian DigiCert để chống chỉnh sửa tệp.
+
+Để xác minh toàn vẹn trước khi chạy:
+
+1. **Đối chiếu mã SHA-256 & tra cứu VirusTotal** khớp với tệp `SHA256SUMS.txt` trong bản Release:
+
+| Tệp phát hành | Mã SHA-256 | Tra cứu VirusTotal |
+| :--- | :--- | :--- |
+| `NPTool_DownloadManager_Setup.exe` | `ac3daa4ad56553d7ee2a9d6181a7d0ceeb78f09b0b721a9c350054e093636bda` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/ac3daa4ad56553d7ee2a9d6181a7d0ceeb78f09b0b721a9c350054e093636bda) |
+| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `13a94756ba8677136e61ba8185c93e0c178d6fcb9a833ebee0aa76da323dfc3c` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/13a94756ba8677136e61ba8185c93e0c178d6fcb9a833ebee0aa76da323dfc3c) |
+| `BrowserExtension_StoreUpload.zip` | `6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43) |
+
+2. **Kiểm tra SHA-256, mã vân tay chứng chỉ và dấu thời gian DigiCert bằng PowerShell:**
 
 ```powershell
 Get-FileHash .\NPTool_DownloadManager_Setup.exe -Algorithm SHA256
-Get-AuthenticodeSignature .\NPTool_DownloadManager_Setup.exe | Format-List Status, SignerCertificate, TimeStamperCertificate
+Get-AuthenticodeSignature .\NPTool_DownloadManager_Setup.exe | Select-Object Status, @{N='Thumbprint';E={$_.SignerCertificate.Thumbprint}}, @{N='TSA';E={$_.TimeStamperCertificate.Subject}}
 ```
+
+3. Sau khi đối chiếu đúng mã SHA-256, nếu gặp bảng SmartScreen, chọn **More info (Thông tin thêm) → Run anyway (Vẫn chạy)**.
 
 Xem chi tiết tại [SECURITY.md](SECURITY.md) và điều khoản sử dụng tại [LICENSE](LICENSE).
 
