@@ -61,10 +61,10 @@
 - **Dual Native Go 1.26 Engine (`x64` + `x86`)** — Packs both `NPToolCore64.dll` and `NPToolCore32.dll` with zero external MinGW or VC++ runtime requirements. Pairs with a crisp `.NET Framework 4.8` WPF interface.
 - **Adaptive Concurrency & Dynamic Work-Stealing** — Supports `1–128` manual streams or smart `Auto` mode that ramps progressively (`8 → 12 → 16 → 24 → 32`), locks at peak mirror throughput, and rolls back automatically on server contention.
 - **Crash-Safe Resume** — Flushes RAM write buffers roughly every 800 ms and writes atomic `.hdm` checkpoints every second, preserving progress even on sudden power loss or hard termination. Refresh expired signed links without re-downloading saved bytes.
-- **Zero-FFmpeg / Zero-yt-dlp 4K & 8K Video Engine** — Extracts streams natively from YouTube, Facebook, TikTok, and HLS (including AES-128), then muxes Faststart MP4 and WebM directly in Go without external binaries.
+- **Zero-FFmpeg / Zero-yt-dlp 4K & 8K Video + Native MP3 Engine** — Extracts streams natively from YouTube, Facebook, TikTok, and HLS (including AES-128), muxes Faststart MP4/WebM directly in Go, converts audio natively to **MP3 (320 / 192 kbps)** with **ID3v2.3 metadata & embedded cover art**, and supports separate `.srt` or embedded MP4 subtitles.
 - **Cloud & Google Drive Quota Bypass** — Built-in Google Drive folder scanner with 2-layer 24-hour quota bypass (in-app Google sign-in + broker fallback), parallel MEGA.nz AES-128-CTR decryption, and direct resolution for MediaFire, Gofile, Pixeldrain, and Dropbox.
-- **Integrated BitTorrent Client** — Full `anacrolix/torrent` engine supporting Magnet links, `.torrent` files, DHT, WebSeeds, selective file picking, piece-map inspection, and `.torrent` creation.
-- **100% Freeware & Signed** — Every released binary is Authenticode-signed (`SHA-256` + DigiCert `RFC3161` timestamp). No license nag, no ads, and no forced donate popups.
+- **Integrated BitTorrent Client (qBittorrent-Class)** — Full `anacrolix/torrent` engine with **hierarchical folder tree**, live **Tracker & multi-source tracker-list URL injection** (`ngosang`, `XIU2`, `newTrackon` + custom sources), **Sequential Download**, **First/Last Piece Priority**, auto-stop **Share Ratio**, DHT, WebSeeds, visual piece map, and `.torrent` creator.
+- **Pro Workflow & 100% Freeware** — Streamlined 1-step add dialogs with clipboard auto-fill, collapsible Inspector (`Ctrl+I`), customizable top header, **Export/Import Settings (`.json`)**, non-intrusive corner Toast with built-in chime, and Authenticode-signed (`SHA-256` + DigiCert `RFC3161`) binaries with zero ads or forced donate gates.
 
 ---
 
@@ -75,12 +75,12 @@
 | **Network & Protocol** | HTTP/1.1, HTTP/2, **HTTP/3 (QUIC)**, Chrome **uTLS** fingerprinting, HTTP/SOCKS5 proxy, custom headers & cookies |
 | **Acceleration** | `1–128` streams, `Auto` progressive ramp-up (`8 → 12 → 16 → 24 → 32`), dynamic Work-Stealing, per-job & global speed limiter |
 | **Resilience** | Periodic buffer flush (~0.8 s), atomic `.hdm` state checkpoint (~1 s), instant Pause/Resume, expired URL refresh with zero progress loss |
-| **4K / 8K Video** | YouTube (InnerTube multi-client), Facebook, TikTok, HLS (AES-128) — **Pure-Go Faststart MP4 & WebM muxer** (no FFmpeg / yt-dlp needed) |
+| **4K / 8K Video & MP3** | YouTube (InnerTube multi-client), Facebook, TikTok, HLS (AES-128) — **Pure-Go Faststart MP4/WebM muxer**, **Native MP3 320/192 kbps + ID3v2.3 cover art**, separate `.srt` / embedded subtitles & thumbnail toggle (zero FFmpeg / yt-dlp) |
 | **Cloud Storage** | Google Drive (single file, folder scan, 24h quota bypass), MEGA.nz (parallel AES-128-CTR), MediaFire, Gofile, Pixeldrain, Dropbox |
-| **BitTorrent** | Magnet & `.torrent`, DHT, WebSeeds, selective file tree, visual piece map, built-in `.torrent` creator |
+| **BitTorrent** | Magnet & `.torrent`, **hierarchical folder tree**, live **Tracker & multi-source URL list injection**, **Sequential** & **First/Last Piece Priority**, auto-stop **Share Ratio**, DHT, WebSeeds, piece map & `.torrent` creator |
 | **Browser Capture** | **Manifest V3** extension (`v1.2.10`) for Chrome, Edge, Brave, Cốc Cốc, Opera, Vivaldi — intercepts downloads, right-click video & Magnet links |
-| **Workflow & UI** | Smart Queue, Scheduler, Auto-Extract (ZIP/RAR/7Z), MD5/SHA-256 verifier, Clipboard watcher, 4 circadian themes (**Dawn / Day / Dusk / Night**), VI/EN instant switch |
-| **Distribution** | Single **2-in-1 Setup & Portable** installer (~18.3 MB), standalone Portable ZIP (`portable.flag`), CLI mode (`--cli`), Authenticode signed |
+| **Workflow & UI** | Smart Queue, Eco Alt-Speed cap, Scheduler, Auto-Extract (ZIP/RAR/7Z), MD5/SHA-256 verifier, corner Toast + chime, collapsible Inspector (`Ctrl+I`), **Export/Import Settings (`.json`)**, customizable header, 4 circadian themes (**Dawn / Day / Dusk / Night**), VI/EN switch |
+| **Distribution** | Single **2-in-1 Setup & Portable** installer (~18.4 MB), standalone Portable ZIP (`portable.flag`), CLI mode (`--cli`), Authenticode signed |
 
 ---
 
@@ -155,7 +155,7 @@ NPTool_DownloadManager.exe --cli <url> [output_file] [connections=32]
 | :--- | :--- |
 | **Operating System** | Windows 7 SP1, Windows 8.1, Windows 10, Windows 11 (64-bit or 32-bit) |
 | **Runtime** | .NET Framework 4.8 (built into Windows 10/11; no VC++ / MinGW / FFmpeg required) |
-| **Disk Space** | ~60 MB extracted (~18.3 MB compressed installer) |
+| **Disk Space** | ~60 MB extracted (~18.4 MB compressed installer) |
 
 ---
 
@@ -172,8 +172,8 @@ To verify your download before running:
 
 | Release File | SHA-256 | VirusTotal Lookup |
 | :--- | :--- | :--- |
-| `NPTool_DownloadManager_Setup.exe` | `ac3daa4ad56553d7ee2a9d6181a7d0ceeb78f09b0b721a9c350054e093636bda` | [Check on VirusTotal](https://www.virustotal.com/gui/file/ac3daa4ad56553d7ee2a9d6181a7d0ceeb78f09b0b721a9c350054e093636bda) |
-| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `13a94756ba8677136e61ba8185c93e0c178d6fcb9a833ebee0aa76da323dfc3c` | [Check on VirusTotal](https://www.virustotal.com/gui/file/13a94756ba8677136e61ba8185c93e0c178d6fcb9a833ebee0aa76da323dfc3c) |
+| `NPTool_DownloadManager_Setup.exe` | `954a486a22a87fb395fadc894a82c9997e3770850319d19e1471f2cf6cc06664` | [Check on VirusTotal](https://www.virustotal.com/gui/file/954a486a22a87fb395fadc894a82c9997e3770850319d19e1471f2cf6cc06664) |
+| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `5e667425e00c0531ba48bbe1699a94107e3a70c8f8cf26eee5011007566437a6` | [Check on VirusTotal](https://www.virustotal.com/gui/file/5e667425e00c0531ba48bbe1699a94107e3a70c8f8cf26eee5011007566437a6) |
 | `BrowserExtension_StoreUpload.zip` | `6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43` | [Check on VirusTotal](https://www.virustotal.com/gui/file/6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43) |
 
 2. **Verify hash, certificate thumbprint & DigiCert timestamp in PowerShell:**

@@ -61,10 +61,10 @@
 - **Lõi Native Go 1.26 Kép (`x64` & `x86`)** — Tích hợp sẵn `NPToolCore64.dll` và `NPToolCore32.dll`, hoàn toàn không phụ thuộc DLL MinGW hay gói VC++ bên ngoài; kết hợp giao diện WPF `.NET Framework 4.8` sắc nét đa DPI.
 - **Tăng Luồng Thích Ứng & Work-Stealing Động** — Hỗ trợ chọn thủ công `1–128` luồng hoặc chế độ **Tự động (Auto)** dò dần `8 → 12 → 16 → 24 → 32` luồng, tự khóa ngưỡng tối ưu và lùi luồng khi mirror bị nghẽn để tránh tụt tốc độ.
 - **Tải Tiếp An Toàn Khi Mất Điện / Đóng Đột Ngột** — Xả đệm RAM xuống đĩa định kỳ mỗi ~800 ms và lưu điểm phục hồi `.hdm` nguyên tử mỗi 1 giây. Hỗ trợ làm mới link tải hết hạn mà không mất phần dung lượng đã tải.
-- **Tải Video 4K / 8K HDR Không Cần FFmpeg hay yt-dlp** — Phân tích trực tiếp YouTube, Facebook, TikTok, luồng HLS (kể cả mã hóa AES-128) và tự ghép khung hình MP4 Faststart / WebM bằng lõi Go thuần.
+- **Tải Video 4K / 8K HDR & Chuyển MP3 Không Cần FFmpeg** — Phân tích trực tiếp YouTube, Facebook, TikTok, HLS (AES-128), ghép MP4/WebM bằng lõi Go thuần, **chuyển âm thanh sang MP3 320 / 192 kbps kèm thẻ ID3v2.3 & ảnh bìa** không cần FFmpeg, hỗ trợ tải riêng phụ đề `.srt` hoặc nhúng thẳng vào MP4.
 - **Hỗ Trợ Cloud & Vượt Quota 24h Google Drive** — Quét toàn bộ thư mục Google Drive, vượt giới hạn 24h hai lớp (đăng nhập Google ngay trong app + hệ thống cấp phát dự phòng), giải mã song song MEGA.nz AES-128-CTR, hỗ trợ MediaFire, Gofile, Pixeldrain, Dropbox.
-- **Tích Hợp Sẵn Trình Tải BitTorrent** — Dùng lõi `anacrolix/torrent` hỗ trợ link Magnet, tệp `.torrent`, DHT, WebSeeds, chọn tải từng tệp lẻ, xem bản đồ mảnh và tạo mới tệp `.torrent`.
-- **Miễn Phí 100% & Ký Số Authenticode** — Toàn bộ 7 tệp nhị phân phát hành đều được ký số `SHA-256` kèm dấu thời gian `DigiCert RFC3161`.
+- **Trình Tải BitTorrent Nâng Cao (Chuẩn qBittorrent)** — Lõi `anacrolix/torrent` với **cây thư mục phân cấp**, thêm trực tiếp **Tracker lẻ & nhiều link nguồn danh sách Tracker** (`ngosang`, `XIU2`, `newTrackon`) ngay cả khi đang tải, **tải tuần tự** (xem trước video), **ưu tiên mảnh đầu/cuối**, tự dừng **Share Ratio**, DHT, WebSeeds và tạo tệp `.torrent`.
+- **Trải Nghiệm Gọn Nhanh & Miễn Phí 100%** — Hộp thoại thêm link/torrent 1 bước tự nhận Clipboard, bảng Chi tiết đóng/mở nhanh (`Ctrl+I`), ẩn/hiện nút thanh tiêu đề, **Xuất/Nhập cài đặt (`.json`)**, thông báo Toast góc màn hình kèm chuông báo, toàn bộ 7 tệp nhị phân được ký số `SHA-256` + `DigiCert RFC3161`.
 
 ---
 
@@ -75,12 +75,12 @@
 | **Giao thức mạng** | HTTP/1.1, HTTP/2, **HTTP/3 (QUIC)**, giả lập dấu vân tay TLS Chrome (**uTLS**), Proxy HTTP/SOCKS5, hỗ trợ Cookie & Header trình duyệt |
 | **Tăng tốc tải** | `1–128` luồng, chế độ `Auto` nâng luồng thích ứng (`8 → 12 → 16 → 24 → 32`), Work-Stealing động, giới hạn tốc độ tổng hoặc từng tác vụ |
 | **Chống mất tiến độ** | Xả đệm ~0.8 giây, lưu `.hdm` nguyên tử mỗi ~1 giây, Tạm dừng / Tải tiếp tức thì, làm mới link hết hạn giữ nguyên `%` đã lưu |
-| **Video 4K / 8K** | YouTube (InnerTube đa client), Facebook, TikTok, HLS (AES-128) — **bộ ghép MP4 Faststart & WebM viết bằng Go thuần** (không cần FFmpeg / yt-dlp) |
+| **Video 4K / 8K & MP3** | YouTube (InnerTube đa client), Facebook, TikTok, HLS (AES-128) — **bộ ghép MP4/WebM Go thuần**, **chuyển MP3 320/192 kbps + thẻ ID3v2.3 & ảnh bìa**, tách riêng `.srt` hoặc nhúng phụ đề, công tắc lưu ảnh bìa (không cần FFmpeg / yt-dlp) |
 | **Kho lưu trữ Cloud** | Google Drive (file lẻ, quét thư mục, vượt quota 24h), MEGA.nz (giải mã AES-128-CTR song song), MediaFire, Gofile, Pixeldrain, Dropbox |
-| **BitTorrent** | Magnet & `.torrent`, DHT, WebSeeds, tích chọn file cần tải, bản đồ mảnh trực quan, công cụ tạo `.torrent` tích hợp |
+| **BitTorrent** | Magnet & `.torrent`, **cây thư mục 3 trạng thái**, bơm **Tracker & nhiều link nguồn Tracker** trực tiếp khi đang tải, **tải tuần tự** & **ưu tiên mảnh đầu/cuối**, tự dừng **Share Ratio**, DHT, WebSeeds, bản đồ mảnh & tạo `.torrent` |
 | **Tiện ích trình duyệt** | Extension **Manifest V3** (`v1.2.10`) cho Chrome, Edge, Brave, Cốc Cốc, Opera, Vivaldi — tự bắt link tải, chuột phải tải video & link Magnet |
-| **Giao diện & Tiện ích** | Hàng đợi thông minh, Hẹn giờ tải/tắt máy, Tự giải nén (ZIP/RAR/7Z), Kiểm tra MD5/SHA-256, Theo dõi Clipboard, 4 chủ đề sinh học (**Bình Minh / Ban Ngày / Hoàng Hôn / Ban Đêm**), đổi ngôn ngữ VI/EN tức thì |
-| **Đóng gói** | Bộ cài **2-trong-1 Setup & Portable** (~18.3 MB), bản ZIP Portable (`portable.flag`), hỗ trợ dòng lệnh (`--cli`), ký số đầy đủ |
+| **Giao diện & Tiện ích** | Hàng đợi thông minh, giới hạn tốc độ nhanh, Hẹn giờ, Tự giải nén (ZIP/RAR/7Z), Kiểm tra MD5/SHA-256, Toast góc màn hình + chuông báo, bảng Chi tiết đóng mở (`Ctrl+I`), **Xuất/Nhập cài đặt (`.json`)**, tùy chỉnh thanh tiêu đề, 4 chủ đề sinh học, đổi VI/EN tức thì |
+| **Đóng gói** | Bộ cài **2-trong-1 Setup & Portable** (~18.4 MB), bản ZIP Portable (`portable.flag`), hỗ trợ dòng lệnh (`--cli`), ký số đầy đủ |
 
 ---
 
@@ -154,7 +154,7 @@ NPTool_DownloadManager.exe --cli <url> [tệp_đầu_ra] [số_luồng=32]
 | :--- | :--- |
 | **Hệ điều hành** | Windows 7 SP1, Windows 8.1, Windows 10, Windows 11 (64-bit và 32-bit) |
 | **Thành phần nền** | .NET Framework 4.8 (có sẵn trên Windows 10/11; không cần VC++ / MinGW / FFmpeg) |
-| **Dung lượng ổ đĩa** | ~60 MB sau giải nén (~18.3 MB bộ cài nén) |
+| **Dung lượng ổ đĩa** | ~60 MB sau giải nén (~18.4 MB bộ cài nén) |
 
 ---
 
@@ -171,8 +171,8 @@ Do **NPTool_DownloadManager** là phần mềm miễn phí độc lập dùng ch
 
 | Tệp phát hành | Mã SHA-256 | Tra cứu VirusTotal |
 | :--- | :--- | :--- |
-| `NPTool_DownloadManager_Setup.exe` | `ac3daa4ad56553d7ee2a9d6181a7d0ceeb78f09b0b721a9c350054e093636bda` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/ac3daa4ad56553d7ee2a9d6181a7d0ceeb78f09b0b721a9c350054e093636bda) |
-| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `13a94756ba8677136e61ba8185c93e0c178d6fcb9a833ebee0aa76da323dfc3c` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/13a94756ba8677136e61ba8185c93e0c178d6fcb9a833ebee0aa76da323dfc3c) |
+| `NPTool_DownloadManager_Setup.exe` | `954a486a22a87fb395fadc894a82c9997e3770850319d19e1471f2cf6cc06664` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/954a486a22a87fb395fadc894a82c9997e3770850319d19e1471f2cf6cc06664) |
+| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `5e667425e00c0531ba48bbe1699a94107e3a70c8f8cf26eee5011007566437a6` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/5e667425e00c0531ba48bbe1699a94107e3a70c8f8cf26eee5011007566437a6) |
 | `BrowserExtension_StoreUpload.zip` | `6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43) |
 
 2. **Kiểm tra SHA-256, mã vân tay chứng chỉ và dấu thời gian DigiCert bằng PowerShell:**

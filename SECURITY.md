@@ -32,8 +32,8 @@ Get-AuthenticodeSignature .\NPTool_DownloadManager_Setup.exe | Select-Object Sta
 ```
 
 You can also inspect any release artifact by its SHA-256 hash on VirusTotal:
-- `NPTool_DownloadManager_Setup.exe`: https://www.virustotal.com/gui/file/ac3daa4ad56553d7ee2a9d6181a7d0ceeb78f09b0b721a9c350054e093636bda
-- `NPTool_DownloadManager_v1.0.0_Portable.zip`: https://www.virustotal.com/gui/file/13a94756ba8677136e61ba8185c93e0c178d6fcb9a833ebee0aa76da323dfc3c
+- `NPTool_DownloadManager_Setup.exe`: https://www.virustotal.com/gui/file/954a486a22a87fb395fadc894a82c9997e3770850319d19e1471f2cf6cc06664
+- `NPTool_DownloadManager_v1.0.0_Portable.zip`: https://www.virustotal.com/gui/file/5e667425e00c0531ba48bbe1699a94107e3a70c8f8cf26eee5011007566437a6
 - `BrowserExtension_StoreUpload.zip`: https://www.virustotal.com/gui/file/6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43
 
 ## Reporting a Vulnerability or False Positive
