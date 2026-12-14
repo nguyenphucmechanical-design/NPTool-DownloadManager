@@ -78,7 +78,7 @@
 | **4K / 8K Video & MP3** | YouTube (InnerTube multi-client), Facebook, TikTok, HLS (AES-128) — **Pure-Go Faststart MP4/WebM muxer**, **Native MP3 320/192 kbps + ID3v2.3 cover art**, separate `.srt` / embedded subtitles & thumbnail toggle (zero FFmpeg / yt-dlp) |
 | **Cloud Storage** | Google Drive (single file, folder scan, 24h quota bypass), MEGA.nz (parallel AES-128-CTR), MediaFire, Gofile, Pixeldrain, Dropbox |
 | **BitTorrent** | Magnet & `.torrent`, **hierarchical folder tree**, live **Tracker & multi-source URL list injection**, **Sequential** & **First/Last Piece Priority**, auto-stop **Share Ratio**, DHT, WebSeeds, piece map & `.torrent` creator |
-| **Browser Capture** | **Manifest V3** extension (`v1.2.10`) for Chrome, Edge, Brave, Cốc Cốc, Opera, Vivaldi — intercepts downloads, right-click video & Magnet links |
+| **Browser Capture** | **Manifest V3** extension (`v1.3.4`) for Chrome, Edge, Brave, Cốc Cốc, Opera, Vivaldi — intercepts downloads, right-click video & Magnet links |
 | **Workflow & UI** | Smart Queue, Eco Alt-Speed cap, Scheduler, Auto-Extract (ZIP/RAR/7Z), MD5/SHA-256 verifier, corner Toast + chime, collapsible Inspector (`Ctrl+I`), **Export/Import Settings (`.json`)**, customizable header, 4 circadian themes (**Dawn / Day / Dusk / Night**), VI/EN switch |
 | **Distribution** | Single **2-in-1 Setup & Portable** installer (~18.4 MB), standalone Portable ZIP (`portable.flag`), CLI mode (`--cli`), Authenticode signed |
 
@@ -172,9 +172,9 @@ To verify your download before running:
 
 | Release File | SHA-256 | VirusTotal Lookup |
 | :--- | :--- | :--- |
-| `NPTool_DownloadManager_Setup.exe` | `388185a9b8b8e9aef801ba9e70ebb15f2b145af7eb4361dc474d120736b24699` | [Check on VirusTotal](https://www.virustotal.com/gui/file/388185a9b8b8e9aef801ba9e70ebb15f2b145af7eb4361dc474d120736b24699) |
-| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `114fd28542d605fe0d6cca196bfe754f96b8a3d28d173f5043e5768fbb67ba7b` | [Check on VirusTotal](https://www.virustotal.com/gui/file/114fd28542d605fe0d6cca196bfe754f96b8a3d28d173f5043e5768fbb67ba7b) |
-| `BrowserExtension_StoreUpload.zip` | `6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43` | [Check on VirusTotal](https://www.virustotal.com/gui/file/6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43) |
+| `NPTool_DownloadManager_Setup.exe` | `87dd4f13b90383e19ba70d9572cbe83a5dfe67f2e87c6cf3189c80393f655f38` | [Check on VirusTotal](https://www.virustotal.com/gui/file/87dd4f13b90383e19ba70d9572cbe83a5dfe67f2e87c6cf3189c80393f655f38) |
+| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `b7cb08bca83e60ca5e43cb6ff2465c6027e66bd61d23307db96522e72a3276f6` | [Check on VirusTotal](https://www.virustotal.com/gui/file/b7cb08bca83e60ca5e43cb6ff2465c6027e66bd61d23307db96522e72a3276f6) |
+| `BrowserExtension_StoreUpload.zip` | `2f0ed829c3337df4b74d42f48bda784beb72b60f413e7978a2ff4f449b540c67` | [Check on VirusTotal](https://www.virustotal.com/gui/file/2f0ed829c3337df4b74d42f48bda784beb72b60f413e7978a2ff4f449b540c67) |
 
 2. **Verify hash, certificate thumbprint & DigiCert timestamp in PowerShell:**
 
