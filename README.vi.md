@@ -78,7 +78,7 @@
 | **Video 4K / 8K & MP3** | YouTube (InnerTube đa client), Facebook, TikTok, HLS (AES-128) — **bộ ghép MP4/WebM Go thuần**, **chuyển MP3 320/192 kbps + thẻ ID3v2.3 & ảnh bìa**, tách riêng `.srt` hoặc nhúng phụ đề, công tắc lưu ảnh bìa (không cần FFmpeg / yt-dlp) |
 | **Kho lưu trữ Cloud** | Google Drive (file lẻ, quét thư mục, vượt quota 24h), MEGA.nz (giải mã AES-128-CTR song song), MediaFire, Gofile, Pixeldrain, Dropbox |
 | **BitTorrent** | Magnet & `.torrent`, **cây thư mục 3 trạng thái**, bơm **Tracker & nhiều link nguồn Tracker** trực tiếp khi đang tải, **tải tuần tự** & **ưu tiên mảnh đầu/cuối**, tự dừng **Share Ratio**, DHT, WebSeeds, bản đồ mảnh & tạo `.torrent` |
-| **Tiện ích trình duyệt** | Extension **Manifest V3** (`v1.2.10`) cho Chrome, Edge, Brave, Cốc Cốc, Opera, Vivaldi — tự bắt link tải, chuột phải tải video & link Magnet |
+| **Tiện ích trình duyệt** | Extension **Manifest V3** (`v1.3.4`) cho Chrome, Edge, Brave, Cốc Cốc, Opera, Vivaldi — tự bắt link tải, chuột phải tải video & link Magnet |
 | **Giao diện & Tiện ích** | Hàng đợi thông minh, giới hạn tốc độ nhanh, Hẹn giờ, Tự giải nén (ZIP/RAR/7Z), Kiểm tra MD5/SHA-256, Toast góc màn hình + chuông báo, bảng Chi tiết đóng mở (`Ctrl+I`), **Xuất/Nhập cài đặt (`.json`)**, tùy chỉnh thanh tiêu đề, 4 chủ đề sinh học, đổi VI/EN tức thì |
 | **Đóng gói** | Bộ cài **2-trong-1 Setup & Portable** (~18.4 MB), bản ZIP Portable (`portable.flag`), hỗ trợ dòng lệnh (`--cli`), ký số đầy đủ |
 
@@ -171,9 +171,9 @@ Do **NPTool_DownloadManager** là phần mềm miễn phí độc lập dùng ch
 
 | Tệp phát hành | Mã SHA-256 | Tra cứu VirusTotal |
 | :--- | :--- | :--- |
-| `NPTool_DownloadManager_Setup.exe` | `388185a9b8b8e9aef801ba9e70ebb15f2b145af7eb4361dc474d120736b24699` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/388185a9b8b8e9aef801ba9e70ebb15f2b145af7eb4361dc474d120736b24699) |
-| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `114fd28542d605fe0d6cca196bfe754f96b8a3d28d173f5043e5768fbb67ba7b` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/114fd28542d605fe0d6cca196bfe754f96b8a3d28d173f5043e5768fbb67ba7b) |
-| `BrowserExtension_StoreUpload.zip` | `6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/6d5ad4a685f1ba3b964b68bf872686ab10aa563af970a1564a0f9324434cec43) |
+| `NPTool_DownloadManager_Setup.exe` | `87dd4f13b90383e19ba70d9572cbe83a5dfe67f2e87c6cf3189c80393f655f38` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/87dd4f13b90383e19ba70d9572cbe83a5dfe67f2e87c6cf3189c80393f655f38) |
+| `NPTool_DownloadManager_v1.0.0_Portable.zip` | `b7cb08bca83e60ca5e43cb6ff2465c6027e66bd61d23307db96522e72a3276f6` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/b7cb08bca83e60ca5e43cb6ff2465c6027e66bd61d23307db96522e72a3276f6) |
+| `BrowserExtension_StoreUpload.zip` | `2f0ed829c3337df4b74d42f48bda784beb72b60f413e7978a2ff4f449b540c67` | [Xem trên VirusTotal](https://www.virustotal.com/gui/file/2f0ed829c3337df4b74d42f48bda784beb72b60f413e7978a2ff4f449b540c67) |
 
 2. **Kiểm tra SHA-256, mã vân tay chứng chỉ và dấu thời gian DigiCert bằng PowerShell:**
 
